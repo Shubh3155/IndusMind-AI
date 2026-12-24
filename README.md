@@ -1,9 +1,8 @@
 # IndusMind AI
 Phase 1 tests the delivery pipeline with a synthetic binary fault classifier. The inputs represent pressure (bar), temperature (°C), flow (L/min) and vibration (mm/s). The output is a score for a single reading. It cannot predict failure time or diagnose real machinery.
 
-## Run on this Mac
-From this folder, the environment created during development is available with
-`source ../../work/env/bin/activate`. Then run the training, tests and server below.
+## Existing local environment
+From the repository root, run `source .venv/bin/activate` and continue to training.
 
 ## Fresh checkout
 Use Python 3.12 from the repository root.
