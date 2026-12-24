@@ -1,0 +1,56 @@
+name: IndusMind
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements-dev.txt
+      - run: python -m compileall -q indusmind tests
+      - run: python -m indusmind.train
+      - run: python -m unittest discover -s tests -v
+      - run: docker build -t indusmind:ci .
+      - run: |
+          docker run -d -p 127.0.0.1:8000:8000 indusmind:ci
+          bash scripts/smoke.sh
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'push'
+        with:
+          name: verified
+          path: artifacts/
+          if-no-files-found: error
+      - if: github.event_name == 'push'
+        run: docker save indusmind:ci -o image.tar
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'push'
+        with:
+          name: container
+          path: image.tar
+          retention-days: 1
+  publish:
+    needs: verify
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      packages: write
+      contents: read
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: container
+      - env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          docker load -i image.tar
+          target="ghcr.io/${GITHUB_REPOSITORY,,}:$GITHUB_SHA"
+          echo "$TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker tag indusmind:ci "$target"
+          docker push "$target"
