@@ -51,3 +51,5 @@ Expect 20,631 training rows and 13,096 test rows across 100 engines per split.
 IDs restart in each split. Training trajectories end at failure, so remaining useful life (RUL) equals the last cycle minus the current cycle. For truncated test trajectories add the supplied remaining cycles at the endpoint. Keep these labels for evaluation only. Split training engines before fitting any scaler. The API still uses the Phase 1 model.
 
 [Read the FD001 training analysis and sensor findings](docs/fd001/README.md)
+
+[FD001 feature examples and validation](docs/fd001/features.md)
