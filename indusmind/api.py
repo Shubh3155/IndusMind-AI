@@ -5,7 +5,10 @@ from pathlib import Path
 from fastapi import FastAPI
 from pydantic import BaseModel, ConfigDict, Field
 
-app = FastAPI(title="IndusMind AI", description="Synthetic demo only")
+from .rul import router
+
+app = FastAPI(title="IndusMind AI", description="FD001 simulation and synthetic fault demo")
+app.include_router(router)
 model = json.loads(Path("artifacts/model.json").read_text())
 
 

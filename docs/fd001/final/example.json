@@ -1,0 +1,50 @@
+{
+  "engine": 1,
+  "readings": [
+    {
+      "cycle": 1,
+      "sensor_2": 642,
+      "sensor_3": 1590,
+      "sensor_4": 1400,
+      "sensor_7": 553,
+      "sensor_8": 2388,
+      "sensor_11": 47.3,
+      "sensor_12": 521,
+      "sensor_13": 2388,
+      "sensor_15": 8.4,
+      "sensor_17": 393,
+      "sensor_20": 39,
+      "sensor_21": 23
+    },
+    {
+      "cycle": 2,
+      "sensor_2": 642,
+      "sensor_3": 1590,
+      "sensor_4": 1400,
+      "sensor_7": 553,
+      "sensor_8": 2388,
+      "sensor_11": 47.3,
+      "sensor_12": 521,
+      "sensor_13": 2388,
+      "sensor_15": 8.4,
+      "sensor_17": 393,
+      "sensor_20": 39,
+      "sensor_21": 23
+    },
+    {
+      "cycle": 3,
+      "sensor_2": 642,
+      "sensor_3": 1590,
+      "sensor_4": 1400,
+      "sensor_7": 553,
+      "sensor_8": 2388,
+      "sensor_11": 47.3,
+      "sensor_12": 521,
+      "sensor_13": 2388,
+      "sensor_15": 8.4,
+      "sensor_17": 393,
+      "sensor_20": 39,
+      "sensor_21": 23
+    }
+  ]
+}
