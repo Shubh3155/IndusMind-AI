@@ -37,3 +37,19 @@ Pull requests and main pushes train on 1,200 generated examples, require macro F
 
 ## Next experiment
 On feat/real-sensor-data, select a dataset with machine IDs, timestamps and documented fault labels. Map units explicitly, check missing values and duplicates, and hold out machines or future periods before fitting preprocessing. Compare against a simple baseline and report missed faults and false alarms. Revisit the synthetic threshold for real data.
+
+## Phase 2 — NASA C-MAPSS FD001
+This benchmark simulates engine degradation. Download the [NASA archive](https://data.nasa.gov/docs/legacy/CMAPSSData.zip) or [Kaggle mirror](https://www.kaggle.com/datasets/behrad3d/nasa-cmaps). Place train_FD001.txt, test_FD001.txt and RUL_FD001.txt directly in data/raw/ and run:
+
+```sh
+python -m pip install -r requirements-dev.txt
+python -m indusmind.cmapss
+```
+
+Each row has an engine ID, cycle, three operating settings and 21 sensor values.
+Expect 20,631 training rows and 13,096 test rows across 100 engines per split.
+IDs restart in each split. Training trajectories end at failure, so remaining useful life (RUL) equals the last cycle minus the current cycle. For truncated test trajectories add the supplied remaining cycles at the endpoint. Keep these labels for evaluation only. Split training engines before fitting any scaler. The API still uses the Phase 1 model.
+
+[Read the FD001 training analysis and sensor findings](docs/fd001/README.md)
+
+[FD001 feature examples and validation](docs/fd001/features.md)
