@@ -1,0 +1,5 @@
+model,scaled_mae,coverage,width
+Chronos,0.4651852,0.8276614,1.6223405
+Last value,0.5845875,,
+Mean 10,0.4609846,,
+TimesFM,0.4749591,0.7825492,1.4737360

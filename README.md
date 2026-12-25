@@ -66,3 +66,5 @@ IDs restart in each split. Training trajectories end at failure, so remaining us
 [FD001 optimization experiments, plots and validation results](docs/fd001/optimization/README.md)
 
 [Phase 3.3 sequence architectures, training curves and M4 benchmarks](docs/fd001/deep/README.md)
+
+[Phase 4.1 · Zero-shot sensor forecasts with Chronos and TimesFM](docs/foundation/README.md)
