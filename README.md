@@ -1,4 +1,9 @@
 # IndusMind AI
+
+[FD001 evaluation and API guide](docs/fd001/final/README.md) · [Example request](docs/fd001/final/example.json)
+
+Use POST /v1/fd001/predict for remaining life in operating cycles and GET /v1/fd001/model for sensor names. The versioned XGBoost release is included. The separate /predict route serves the original synthetic demo.
+
 Phase 1 tests the delivery pipeline with a synthetic binary fault classifier. The inputs represent pressure (bar), temperature (°C), flow (L/min) and vibration (mm/s). The output is a score for a single reading. It cannot predict failure time or diagnose real machinery.
 
 ## Existing local environment
@@ -48,7 +53,7 @@ python -m indusmind.cmapss
 
 Each row has an engine ID, cycle, three operating settings and 21 sensor values.
 Expect 20,631 training rows and 13,096 test rows across 100 engines per split.
-IDs restart in each split. Training trajectories end at failure, so remaining useful life (RUL) equals the last cycle minus the current cycle. For truncated test trajectories add the supplied remaining cycles at the endpoint. Keep these labels for evaluation only. Split training engines before fitting any scaler. The API still uses the Phase 1 model.
+IDs restart in each split. Training trajectories end at failure, so remaining useful life (RUL) equals the last cycle minus the current cycle. For truncated test trajectories add the supplied remaining cycles at the endpoint. Keep these labels for evaluation only. Split training engines before fitting any scaler.
 
 [Read the FD001 training analysis and sensor findings](docs/fd001/README.md)
 
@@ -57,3 +62,7 @@ IDs restart in each split. Training trajectories end at failure, so remaining us
 [Prepare FD001 datasets and load aligned model inputs](docs/fd001/preparation.md)
 
 [Phase 3 classical regression benchmark](docs/fd001/baselines.md)
+
+[FD001 optimization experiments, plots and validation results](docs/fd001/optimization/README.md)
+
+[Phase 3.3 sequence architectures, training curves and M4 benchmarks](docs/fd001/deep/README.md)
