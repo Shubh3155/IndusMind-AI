@@ -53,3 +53,5 @@ IDs restart in each split. Training trajectories end at failure, so remaining us
 [Read the FD001 training analysis and sensor findings](docs/fd001/README.md)
 
 [FD001 feature examples and validation](docs/fd001/features.md)
+
+[Prepare FD001 datasets and load aligned model inputs](docs/fd001/preparation.md)
