@@ -1,0 +1,4 @@
+name,epochs,parameters,seconds,device
+LSTM,13,6433,5.059579374999885,mps
+GRU,9,4961,5.539951292001206,mps
+TCN,15,13377,7.870316542001092,mps
