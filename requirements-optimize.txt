@@ -1,0 +1,3 @@
+-r requirements-ml.txt
+-r requirements-eda.txt
+optuna==5.1.0

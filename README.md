@@ -57,3 +57,5 @@ IDs restart in each split. Training trajectories end at failure, so remaining us
 [Prepare FD001 datasets and load aligned model inputs](docs/fd001/preparation.md)
 
 [Phase 3 classical regression benchmark](docs/fd001/baselines.md)
+
+[FD001 optimization experiments, plots and validation results](docs/fd001/optimization/README.md)
